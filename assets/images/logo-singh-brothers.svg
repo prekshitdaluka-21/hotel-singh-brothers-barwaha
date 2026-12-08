@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-label="Hotel Singh Brothers Original Emblem">
+  <circle cx="60" cy="60" r="56" fill="#0B0E14" stroke="#F6EFE4" stroke-width="4"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="#FF5101" stroke-width="1.5" stroke-opacity="0.6"/>
+  <!-- Stylized Turbaned Sikh Gentleman (matching storefront circular emblem) -->
+  <path d="M36 48C36 33 46.5 23 60 23C73.5 23 84 33 84 48C78 44 69 42 60 42C51 42 42 44 36 48Z" fill="#FF5101"/>
+  <path d="M40 39C46 33 54 31 60 31C66 31 74 33 80 39" stroke="#0B0E14" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M43 48C43 56 49 63 60 63C71 63 77 56 77 48C71 45.5 65.5 44.5 60 44.5C54.5 44.5 49 45.5 43 48Z" fill="#F6EFE4"/>
+  <!-- Beard & Mustache -->
+  <path d="M44 55C44 71 51 82 60 85C69 82 76 71 76 55C72 58 66 59 60 59C54 59 48 58 44 55Z" fill="#1E2430"/>
+  <path d="M51 56C54 54 57 54 60 55.5C63 54 66 54 69 56" stroke="#F6EFE4" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="60" y="101" text-anchor="middle" fill="#F6EFE4" font-family="sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.4">SINGH BROTHERS</text>
+</svg>
