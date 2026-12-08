@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Singh Brothers — Authentic Pure Veg Punjabi Dhaba | Barwaha</title>
+  <meta name="description" content="Hotel Singh Brothers on Omkareshwar Road, Barwaha. 50+ years of authentic Pure Veg Punjabi taste and classic dhaba-style vibe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="assets/images/logo-singh-brothers.svg" alt="Hotel Singh Brothers Logo" class="brand-logo-svg" />
+        <span class="brand-text">
+          <span class="brand-name">Hotel Singh Brothers</span>
+          <span class="brand-sub">Pure Veg Punjabi Dhaba</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link is-active">Home</a>
+        <a href="pages/menu.html" class="nav-link">Menu</a>
+        <a href="pages/story.html" class="nav-link">Our Story</a>
+        <a href="pages/contact.html" class="nav-link">Visit &amp; Map</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" data-open-booking>Book A Table</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay Navigation -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-links">
+      <a href="index.html" class="mobile-drawer-link">Home</a>
+      <a href="pages/menu.html" class="mobile-drawer-link">Menu</a>
+      <a href="pages/story.html" class="mobile-drawer-link">Our Story</a>
+      <a href="pages/contact.html" class="mobile-drawer-link">Visit &amp; Map</a>
+    </div>
+    <button type="button" class="btn btn-primary" data-open-booking>Book A Table</button>
+  </div>
+
+  <!-- 1. Full-Bleed Hero (Restaurant Name Only + 0.8s Fade-Up) -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-wrap">
+      <img src="assets/images/matar-paneer-handi.jpg" alt="Matar Paneer, Dal Tadka, and Tandoori Roti at Hotel Singh Brothers" class="hero-bg-img" />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-kicker-row hero-anim hero-anim-d1">
+        <span class="hero-pill">4.7 &#9733; &bull; 1,290+ Reviews &bull; Pure Veg</span>
+        <span class="hero-hindi">स्वाद पंजाब दा &bull; बड़वाह</span>
+      </div>
+
+      <h1 class="hero-title hero-anim">
+        Hotel <span class="serif-italic">Singh</span> Brothers
+      </h1>
+
+      <div class="hero-bottom-row hero-anim hero-anim-d2">
+        <div>
+          <p class="hero-lead">
+            Authentic Punjabi taste and warm dhaba-style hospitality on Omkareshwar Road, Barwaha — slow-simmered dals, fresh tikkadh, and classic North Indian dishes.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#menu-highlights" class="btn btn-primary">Explore Menu</a>
+            <a href="https://maps.app.goo.gl/dEMXrBddcuiD84NU6" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Get Directions</a>
+          </div>
+        </div>
+
+        <a href="#story" class="scroll-indicator">
+          <span>Scroll</span>
+          <span class="scroll-line"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Infinite Marquee Ticker -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Authentic Punjabi Taste <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Classic Dhaba Style Vibe <span class="marquee-dot"></span></span>
+      <span class="marquee-item">100% Pure Veg &amp; Jain Options <span class="marquee-dot"></span></span>
+      <span class="marquee-item">50+ Years Family Legacy <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Open Daily 10 AM – 12 AM <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Authentic Punjabi Taste <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Classic Dhaba Style Vibe <span class="marquee-dot"></span></span>
+      <span class="marquee-item">100% Pure Veg &amp; Jain Options <span class="marquee-dot"></span></span>
+      <span class="marquee-item">50+ Years Family Legacy <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Open Daily 10 AM – 12 AM <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- 3. Editorial Story Section (Actual Storefront Photo) -->
+  <section class="section-pad" id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="arch-frame reveal">
+          <img src="https://content.jdmagicbox.com/comp/khargone/f2/9999p7282.7282.170604183725.l5f2/catalogue/singh-brothers-pure-veg-hotel-khargone-restaurants-i10yh1sh1a.jpg" alt="Hotel Singh Brothers Pure Veg Hotel storefront on Omkareshwar Road, Barwaha" onerror="this.src='assets/images/daal-tikkadh.jpg'" />
+        </div>
+
+        <div class="reveal">
+          <span class="section-hindi">हमारी कहानी &bull; तीन पीढ़ियों का स्वाद</span>
+          <h2 class="section-title">Authentic <span class="accent">Punjabi</span> Taste &amp; Dhaba Vibe</h2>
+          <p class="section-subtitle" style="margin-top: 1.25rem;">
+            For over five decades, Hotel Singh Brothers has brought honest Punjabi dhaba cooking to Barwaha. Now in its third generation under Pappi Bhaiya, our kitchen still roasts whole spices fresh each morning and bakes every tikkadh, roti, and kulcha to order.
+          </p>
+
+          <div class="story-badge-row">
+            <div>
+              <div class="stat-value">50+</div>
+              <div class="stat-label">Years in Barwaha</div>
+            </div>
+            <div>
+              <div class="stat-value">4.7&#9733;</div>
+              <div class="stat-label">1,290+ Diner Reviews</div>
+            </div>
+            <div>
+              <div class="stat-value">3rd</div>
+              <div class="stat-label">Generation Kitchen</div>
+            </div>
+          </div>
+
+          <a href="pages/story.html" class="btn btn-dark">Read Our Full Story &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Menu Highlights (Strictly Instagram-Featured Dishes) -->
+  <section class="section-pad menu-section" id="menu-highlights">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-hindi">शुद्ध शाकाहारी पंजाबी व्यंजन</span>
+          <h2 class="section-title">Menu <span class="accent">Highlights</span></h2>
+        </div>
+        <p class="section-subtitle">
+          Dishes featured on our Instagram kitchen feed — filter by course or Jain-friendly options.
+        </p>
+      </div>
+
+      <div class="filter-toolbar reveal">
+        <div class="filter-pills" role="tablist" aria-label="Menu Categories">
+          <button type="button" class="filter-pill is-active" data-filter-category="all">All Dishes</button>
+          <button type="button" class="filter-pill" data-filter-category="starters">Dhaba Starters</button>
+          <button type="button" class="filter-pill" data-filter-category="curries">Paneer &amp; Dal</button>
+          <button type="button" class="filter-pill" data-filter-category="breads">Tikkadh, Kulcha &amp; Bhature</button>
+          <button type="button" class="filter-pill" data-filter-category="sweets">Shrikhand &amp; Aamkhand</button>
+        </div>
+
+        <div class="dietary-toggles">
+          <button type="button" class="dietary-chip" data-filter-diet="jain">&#10003; Jain-Friendly</button>
+          <button type="button" class="dietary-chip" data-filter-diet="chef">&#9733; Dhaba Signature</button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <article class="dish-card reveal" data-category="breads" data-jain="true" data-chef="true">
+          <div class="dish-media">
+            <img src="assets/images/daal-tikkadh.jpg" alt="Punjabi Daal Tikkadh served with white butter" />
+            <span class="dish-badge dish-badge--orange">Dhaba Classic</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Daal Tikkadh</h3>
+              <span class="dish-price">&#8377;210</span>
+            </div>
+            <p class="dish-desc">Crisp tandoor-baked wheat tikkadh topped with white butter and served with smoky tadka dal.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">Jain Option</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="curries" data-jain="true" data-chef="true">
+          <div class="dish-media">
+            <img src="assets/images/matar-paneer-handi.jpg" alt="Matar Paneer and steel handi dal" />
+            <span class="dish-badge dish-badge--orange">Authentic Punjabi Taste</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Matar Paneer &amp; Handi Dal</h3>
+              <span class="dish-price">&#8377;240</span>
+            </div>
+            <p class="dish-desc">Soft cottage cheese and green peas simmered in rich dhaba masala, garnished with grated paneer and served with handi dal.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">Jain Option</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="breads" data-jain="false" data-chef="true">
+          <div class="dish-media">
+            <img src="assets/images/stuffed-kulcha-chole.jpg" alt="Stuffed Kulcha with Chole and fried green chillies" />
+            <span class="dish-badge">Tandoor Special</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Stuffed Kulcha &amp; Chole</h3>
+              <span class="dish-price">&#8377;190</span>
+            </div>
+            <p class="dish-desc">Crisp buttered tandoori kulcha paired with spiced Punjabi chole, fried green chillies, and onion rings.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">House Favorite</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="breads" data-jain="false" data-chef="true">
+          <div class="dish-media">
+            <img src="assets/images/chole-bhature.jpg" alt="Golden puffed Chole Bhature" />
+            <span class="dish-badge">Punjabi Favorite</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Punjabi Chole Bhature</h3>
+              <span class="dish-price">&#8377;180</span>
+            </div>
+            <p class="dish-desc">Fluffy golden bhature paired with slow-cooked spiced chickpeas, fried green chillies, and lemon.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">All-Day</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="starters" data-jain="false" data-chef="true">
+          <div class="dish-media">
+            <img src="assets/images/chana-chilli-manchurian.jpg" alt="Crispy Chana Chilli and Veg Manchurian" />
+            <span class="dish-badge">Crispy Starter</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Chana Chilli &amp; Veg Manchurian</h3>
+              <span class="dish-price">&#8377;170</span>
+            </div>
+            <p class="dish-desc">Crispy fried spiced bites tossed hot with chopped onions, tomatoes, green chillies, and fresh coriander.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">Starter</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="curries" data-jain="true" data-chef="true">
+          <div class="dish-media">
+            <img src="assets/images/matar-paneer-handi.jpg" alt="Creamy Punjabi Paneer Curry with Dal Fry and Tandoori Roti" />
+            <span class="dish-badge dish-badge--orange">Dhaba Combo</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Paneer Gravy, Dal Tadka &amp; Roti</h3>
+              <span class="dish-price">&#8377;260</span>
+            </div>
+            <p class="dish-desc">Creamy cashew-tomato paneer curry with red-chilli tempered Dal Tadka and fresh tandoori rotis.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">Jain Option</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="breads" data-jain="true" data-chef="false">
+          <div class="dish-media">
+            <img src="assets/images/stuffed-kulcha-chole.jpg" alt="Tandoori Roti and Chole Plate" />
+            <span class="dish-badge">Clay Tandoor</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Tandoori Roti &amp; Punjabi Chole</h3>
+              <span class="dish-price">&#8377;160</span>
+            </div>
+            <p class="dish-desc">Hot char-kissed tandoori rotis served with hearty Punjabi chole, fried chillies, and pickled onions.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">Jain Option</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish-card reveal" data-category="sweets" data-jain="true" data-chef="false">
+          <div class="dish-media">
+            <img src="assets/images/shrikhand-aamkhand.jpg" alt="Shrikhand and Aamkhand" />
+            <span class="dish-badge">Fresh Dessert</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-head">
+              <h3 class="dish-name">Shrikhand &amp; Aamkhand</h3>
+              <span class="dish-price">&#8377;110</span>
+            </div>
+            <p class="dish-desc">Velvety saffron-cardamom Shrikhand and Alphonso mango Aamkhand topped with pistachios and almonds.</p>
+            <div class="dish-tags">
+              <span class="tag-veg">Pure Veg</span>
+              <span class="tag-meta">Jain-Friendly</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top: 2.5rem; text-align: center;">
+        <a href="pages/menu.html" class="btn btn-outline-dark">View Full Menu &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Gallery (Strictly 4:5 Instagram Dishes) -->
+  <section class="section-pad" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-hindi">गप शप &bull; @hotel_singhbrothers</span>
+          <h2 class="section-title">From Our <span class="accent">Instagram</span> Feed</h2>
+        </div>
+        <a href="https://www.instagram.com/hotel_singhbrothers?knvt=a3Nxamh0eTBwdGw=" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Follow on Instagram</a>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card reveal">
+          <img src="assets/images/daal-tikkadh.jpg" alt="Daal Tikkadh served hot with butter" />
+          <figcaption class="gallery-caption">Daal Tikkadh &bull; @hotel_singhbrothers</figcaption>
+        </figure>
+        <figure class="gallery-card reveal">
+          <img src="assets/images/matar-paneer-handi.jpg" alt="Matar Paneer and steel handi curries" />
+          <figcaption class="gallery-caption">Matar Paneer &amp; Handi Dal &bull; @hotel_singhbrothers</figcaption>
+        </figure>
+        <figure class="gallery-card reveal">
+          <img src="assets/images/stuffed-kulcha-chole.jpg" alt="Stuffed Kulcha with Chole" />
+          <figcaption class="gallery-caption">Stuffed Kulcha &amp; Chole &bull; @hotel_singhbrothers</figcaption>
+        </figure>
+        <figure class="gallery-card reveal">
+          <img src="assets/images/chana-chilli-manchurian.jpg" alt="Crispy Chana Chilli and Veg Manchurian" />
+          <figcaption class="gallery-caption">Chana Chilli &amp; Manchurian &bull; @hotel_singhbrothers</figcaption>
+        </figure>
+        <figure class="gallery-card reveal">
+          <img src="assets/images/chole-bhature.jpg" alt="Puffed Chole Bhature with fried chillies" />
+          <figcaption class="gallery-caption">Chole Bhature &bull; @hotel_singhbrothers</figcaption>
+        </figure>
+        <figure class="gallery-card reveal">
+          <img src="assets/images/shrikhand-aamkhand.jpg" alt="Saffron Shrikhand and Mango Aamkhand" />
+          <figcaption class="gallery-caption">Shrikhand &amp; Aamkhand &bull; @hotel_singhbrothers</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Location, Opening Hours & Interactive Map -->
+  <section class="section-pad location-section" id="visit">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-hindi">हमारा पता &bull; बड़वाह</span>
+          <h2 class="section-title">Visit Us on <span class="accent">Omkareshwar</span> Road</h2>
+        </div>
+        <p class="section-subtitle">
+          Easy highway parking, wheelchair-accessible family dining, and warm dhaba hospitality until midnight.
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <div class="info-panel reveal">
+          <div>
+            <div class="info-block-label">Address</div>
+            <p class="info-block-text">
+              62QW+F8M, Indore – Khandwa (Omkareshwar) Road,<br />
+              Opposite ANCOPS Office, Near Nahar,<br />
+              Barwaha, Khargone, Madhya Pradesh 451115
+            </p>
+          </div>
+
+          <div>
+            <div class="info-block-label">Opening Hours</div>
+            <ul class="hours-list">
+              <li><span>Monday – Sunday</span><span>10:00 AM – 12:00 AM</span></li>
+              <li><span>Cuisine</span><span>100% Pure Veg Punjabi &amp; Jain</span></li>
+              <li><span>Atmosphere</span><span>Warm Dhaba-Style Family Dining</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="info-block-label">Direct Contact</div>
+            <p class="info-block-text">
+              Phone: <a href="tel:+919826516532" style="color: var(--accent-orange); font-weight: 700;">+91 98265 16532</a>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;">
+              <a href="https://maps.app.goo.gl/dEMXrBddcuiD84NU6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open in Google Maps</a>
+              <a href="pages/contact.html" class="btn btn-outline-light">Family &amp; Group Inquiry</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame reveal">
+          <div id="dhaba-map" aria-label="Map showing Hotel Singh Brothers on Omkareshwar Road, Barwaha"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Dark Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="brand-lockup" style="margin-bottom: 1rem;">
+            <img src="assets/images/logo-singh-brothers.svg" alt="Hotel Singh Brothers Logo" class="brand-logo-svg" />
+            <span class="brand-text">
+              <span class="brand-name">Hotel Singh Brothers</span>
+              <span class="brand-sub">Est. 50+ Years &bull; Barwaha</span>
+            </span>
+          </a>
+          <p style="color: rgba(246, 239, 228, 0.7); max-width: 36ch; font-size: 0.94rem;">
+            Authentic Pure Veg Punjabi &amp; North Indian dhaba-style family restaurant on Omkareshwar Road, Barwaha, Madhya Pradesh.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/menu.html">Full Pure Veg Menu</a></li>
+            <li><a href="pages/story.html">Our 50-Year Story</a></li>
+            <li><a href="pages/contact.html">Visit &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="tel:+919826516532">+91 98265 16532</a></li>
+            <li><a href="https://www.instagram.com/hotel_singhbrothers?knvt=a3Nxamh0eTBwdGw=" target="_blank" rel="noopener noreferrer">Instagram (@hotel_singhbrothers)</a></li>
+            <li><a href="https://maps.app.goo.gl/dEMXrBddcuiD84NU6" target="_blank" rel="noopener noreferrer">Google Maps Directions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">SINGH BROTHERS</div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Hotel Singh Brothers, Barwaha. All rights reserved.</span>
+        <span>Omkareshwar Road &bull; Open Daily 10 AM – 12 AM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Table Booking Modal -->
+  <div id="bookingModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-card">
+      <button type="button" id="closeBookingModal" class="modal-close" aria-label="Close modal">&times;</button>
+      <span class="section-hindi">टेबल बुक करें</span>
+      <h2 id="bookingTitle" style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800;">Reserve a Table</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.25rem;">
+        Planning a family dinner or celebration? Let us keep a warm table ready.
+      </p>
+      <form id="bookingForm" class="form-grid">
+        <div class="form-field">
+          <label for="guestName">Your Name</label>
+          <input type="text" id="guestName" name="guestName" required placeholder="e.g., Rajesh Sharma" />
+        </div>
+        <div class="form-field">
+          <label for="guestPhone">Phone Number</label>
+          <input type="tel" id="guestPhone" name="guestPhone" required placeholder="+91 98..." />
+        </div>
+        <div class="form-field">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" name="guests">
+            <option value="2">2 Guests</option>
+            <option value="4" selected>4 Guests (Family)</option>
+            <option value="8">6–10 Guests (Group)</option>
+            <option value="15+">15+ Guests (Celebration / Group)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="seating">Seating Preference</label>
+          <select id="seating" name="seating">
+            <option value="Indoor AC Family Hall">Indoor Family Hall</option>
+            <option value="Dhaba Courtyard Seating">Dhaba Courtyard Seating</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Confirm Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="modal-card" style="max-width: 540px; padding: 1rem;">
+      <button type="button" id="closeLightbox" class="modal-close" aria-label="Close preview">&times;</button>
+      <img id="lightboxImg" src="" alt="" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 16px; object-fit: cover;" />
+      <p id="lightboxCap" style="margin-top: 0.75rem; font-weight: 600; text-align: center;"></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
